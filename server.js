@@ -22,6 +22,7 @@ const genAI = new GoogleGenerativeAI(API_KEY);
 // Routes
 app.post('/api/analyze', upload.single('image'), async (req, res) => {
     try {
+        console.log("RECEIVED REQUEST. Using Model: gemini-2.0-flash");
         if (!req.file) {
             return res.status(400).json({ error: 'Nenhuma imagem enviada.' });
         }
@@ -39,7 +40,7 @@ app.post('/api/analyze', upload.single('image'), async (req, res) => {
             },
         };
 
-        const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+        const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
 
         const prompt = `
         Você é um especialista em vendas e marketing digital no Brasil. Analise esta imagem.

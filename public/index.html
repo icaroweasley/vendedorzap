@@ -275,7 +275,7 @@
                 `;
 
                 // Use a standard model that is reliable.
-                const model = "gemini-1.5-flash";
+                const model = "gemini-flash-latest";
 
                 const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${activeKey}`, {
                     method: 'POST',
@@ -286,7 +286,10 @@
                                 { "text": prompt },
                                 { "inline_data": { "mime_type": currentFile.type, "data": base64Data } }
                             ]
-                        }]
+                        }],
+                        "generationConfig": {
+                            "response_mime_type": "application/json"
+                        }
                     })
                 });
 
@@ -320,7 +323,16 @@
         }
 
         function processAndDisplay(text) {
-            const cleanedText = text.replace(/```json/g, '').replace(/```/g, '').trim();
+            console.log("Raw Text from AI:", text);
+            // Replace existing cleanup with more robust extraction
+            const firstBrace = text.indexOf('{');
+            const lastBrace = text.lastIndexOf('}');
+
+            let cleanedText = text;
+            if (firstBrace !== -1 && lastBrace !== -1) {
+                cleanedText = text.substring(firstBrace, lastBrace + 1);
+            }
+
             try {
                 const data = JSON.parse(cleanedText);
 

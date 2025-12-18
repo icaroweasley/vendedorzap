@@ -28,7 +28,7 @@ functions.http('generateSalesContent', async (req, res) => {
             return res.status(400).send('Image data required');
         }
 
-        const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+        const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
 
         const prompt = `
         Você é um especialista em vendas e marketing digital no Brasil. Analise esta imagem.
