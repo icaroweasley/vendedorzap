@@ -1,0 +1,13 @@
+{
+  "name": "vendedorzap-backend",
+  "version": "1.0.0",
+  "description": "Backend function for VendedorZap",
+  "main": "index.js",
+  "scripts": {
+    "start": "functions-framework --target=generateSalesContent"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.1.3",
+    "@google-cloud/functions-framework": "^3.1.3"
+  }
+}
